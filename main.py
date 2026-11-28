@@ -11,9 +11,9 @@ BOYUT = 40
 class YilanOyunu(Widget):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.yilan = [[200, 200], [160, 200], [120, 200]]
+        self.yilan = [list((200, 200)), list((160, 200)), list((120, 200))]
         self.yon = "Sag"
-        self.yem = [320, 320]
+        self.yem = list((320, 320))
         self.skor = 0
         self.oyun_bitti = False
         self.dokunma_baslangic = None
@@ -32,7 +32,7 @@ class YilanOyunu(Widget):
 
     def on_touch_down(self, touch):
         if self.oyun_bitti:
-            self.yilan = [[200, 200], [160, 200], [120, 200]]
+            self.yilan = [list((200, 200)), list((160, 200)), list((120, 200))]
             self.yon = "Sag"
             self.skor = 0
             self.skor_etiketi.text = "Skor: 0"
@@ -105,4 +105,3 @@ class YilanApp(App):
 
 if __name__ == "__main__":
     YilanApp().run()
-  
